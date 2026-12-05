@@ -24,12 +24,12 @@ const Hero = () => {
   };
 
   return (
-    <section aria-labelledby="hero-heading" className="relative z-10 mx-auto max-w-7xl px-3 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-16">
+    <section aria-labelledby="hero-heading" className="relative z-10 pt-24 pb-12 md:pt-28 md:pb-16">
       <h1 id="hero-heading" className="sr-only">
         Ancient Wisdom. Practical Learning. A Better Understanding of Life.
       </h1>
 
-      <div ref={slider} className="flex snap-x snap-mandatory overflow-x-auto rounded-xl border border-gold-main/20 motion-safe:scroll-smooth">
+      <div ref={slider} className="flex snap-x snap-mandatory overflow-x-auto motion-safe:scroll-smooth">
         {slides.map(({ image, alt, width, height, courseLink }, index) => (
           <div key={image} className="relative w-full shrink-0 snap-start">
             <img
