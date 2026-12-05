@@ -42,8 +42,7 @@
     animation: featured-on-scroll 30s linear infinite;
   }
 
-  .featured-on-track:hover,
-  .featured-on-track[data-paused="true"] {
+  .featured-on-marquee:is(:hover, :focus-within, :active) .featured-on-track {
     animation-play-state: paused;
   }
 }
