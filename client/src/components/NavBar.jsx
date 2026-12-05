@@ -64,7 +64,7 @@ const NavBar = () => {
          <img 
             src={logo} 
             alt="logo" 
-            className="absolute top-1/2 -translate-y-1/2 -left-2 md:-left-4 w-28 h-28 md:w-36 md:h-36 pointer-events-none drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]" 
+            className="absolute top-1/2 -translate-y-1/2 -left-2 md:-left-4 w-full h-auto pointer-events-none drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]"
           />
         </div>
         
