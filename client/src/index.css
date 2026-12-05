@@ -36,3 +36,18 @@
 @keyframes shimmer {
   to { background-position: 200% center; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .featured-on-track {
+    animation: featured-on-scroll 30s linear infinite;
+  }
+
+  .featured-on-track:hover,
+  .featured-on-track[data-paused="true"] {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes featured-on-scroll {
+  to { transform: translateX(-50%); }
+}
