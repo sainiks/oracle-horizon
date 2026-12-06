@@ -5,7 +5,7 @@ import ancientWisdomBanner from '../../assets/hero-ancient-wisdom.jpg';
 const slides = [
   {
     image: ancientWisdomBanner,
-    alt: 'Explore Vastu, Tarot, Numerology, Astrology, Healing, and Spirituality with Oracle Horizon.',
+    alt: 'Explore the timeless knowledge of Vastu, Tarot, Numerology, Astrology, and more.',
     width: 1672,
     height: 941,
     courseLink: true,
@@ -44,7 +44,7 @@ const Hero = () => {
               <a
                 href="#courses"
                 aria-label="Explore our courses"
-                className="absolute top-[67%] left-[6.2%] h-[7.2%] min-h-6 w-[22.6%] -translate-y-1/2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
+                className="absolute top-[67%] left-[6.2%] h-[9%] min-h-6 w-[28.9%] -translate-y-1/2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright"
               />
             )}
           </div>

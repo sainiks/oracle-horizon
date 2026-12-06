@@ -78,10 +78,8 @@ export const Footer = () => {
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-10">
 
             {/* COURSES */}
-            <FooterSection title="Courses">
-              <FooterLink text="Basic Course" href="#courses" />
-              <FooterLink text="Standard Course" href="#courses" />
-              <FooterLink text="Premium Course" href="#courses" />
+            <FooterSection title="Our Courses">
+              <FooterLink text="Browse All Courses" href="#courses" />
             </FooterSection>
 
             {/* RESOURCES */}

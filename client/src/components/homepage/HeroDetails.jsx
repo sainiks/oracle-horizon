@@ -1,18 +1,4 @@
-import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle, Clock, Globe, GraduationCap, Star } from 'lucide-react';
-
-const deadline = new Date('2026-12-31T23:59:59').getTime();
-
-const getTimeLeft = () => {
-  const seconds = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
-
-  return [
-    { label: 'Days', value: Math.floor(seconds / 86400) },
-    { label: 'Hours', value: Math.floor(seconds / 3600) % 24 },
-    { label: 'Mins', value: Math.floor(seconds / 60) % 60 },
-    { label: 'Secs', value: seconds % 60 },
-  ];
-};
 
 const stats = [
   { icon: GraduationCap, value: '10,000+', label: 'Alumni' },
@@ -21,43 +7,9 @@ const stats = [
   { icon: Globe, value: '50+', label: 'Countries' },
 ];
 
-const Countdown = () => {
-  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
-
-  useEffect(() => {
-    if (Date.now() >= deadline) return;
-
-    const timer = setInterval(() => {
-      setTimeLeft(getTimeLeft());
-      if (Date.now() >= deadline) clearInterval(timer);
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <div aria-label="Countdown" role="timer" className="mb-16 grid w-full max-w-sm grid-cols-4 gap-3 px-2 md:max-w-md md:gap-6">
-      {timeLeft.map(({ label, value }) => (
-        <div key={label} className="flex flex-col items-center">
-          <div className="glass-study-panel flex aspect-square w-full items-center justify-center rounded-xl border-gold-main/20 shadow-lg">
-            <span className="font-['Cinzel'] text-xl font-bold text-gold-bright md:text-3xl">
-              {String(value).padStart(2, '0')}
-            </span>
-          </div>
-          <span className="mt-2 font-['Cinzel'] text-[8px] font-bold tracking-widest text-gold-main/60 uppercase md:text-[10px]">
-            {label}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-const HeroDetails = () => (
-  <section aria-label="Enrollment and student outcomes" className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 text-center md:pb-24">
-    <Countdown />
-
-    <div className="mb-12 flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+export const EnrollmentLinks = () => (
+  <div className="relative z-10 mx-auto flex max-w-6xl justify-center px-6 pb-12 text-center md:pb-16">
+    <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
       <a href="#courses" className="group flex items-center justify-center gap-3 rounded-sm bg-gold-main px-8 py-4 font-['Cinzel'] text-[10px] font-black tracking-[0.2em] text-black shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-all hover:bg-gold-bright hover:shadow-[0_0_30px_rgba(212,175,55,0.4)]">
         ENROLL NOW <ArrowRight aria-hidden="true" size={14} className="transition-transform group-hover:translate-x-1" />
       </a>
@@ -65,8 +17,12 @@ const HeroDetails = () => (
         <BookOpen aria-hidden="true" size={14} /> VIEW CURRICULUM
       </a>
     </div>
+  </div>
+);
 
-    <div className="mb-16 flex flex-col items-center gap-4 md:mb-24">
+export const StudentRatings = () => (
+  <section id="testimonials" aria-label="Student ratings" className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-6 pb-16 text-center md:pb-20">
+    <div className="glass-study-panel flex flex-col items-center gap-4 rounded-2xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         <div aria-hidden="true" className="flex items-center -space-x-3">
           {[1, 2, 3, 4].map((avatar) => (
@@ -92,7 +48,11 @@ const HeroDetails = () => (
         <span className="text-xs font-bold tracking-widest text-gold-main/80">4.5/5 STUDENT RATING</span>
       </div>
     </div>
+  </section>
+);
 
+export const CourseStats = () => (
+  <section aria-label="Academy statistics" className="relative z-10 mx-auto max-w-6xl px-6 pt-10 text-center md:pt-14">
     <dl className="grid w-full grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
       {stats.map(({ icon: Icon, value, label }) => (
         <div key={label} className="glass-study-panel group flex flex-col items-center rounded-2xl p-5 transition-all duration-500 hover:border-gold-main/50 sm:p-8">
@@ -104,5 +64,3 @@ const HeroDetails = () => (
     </dl>
   </section>
 );
-
-export default HeroDetails;
